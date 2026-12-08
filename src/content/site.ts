@@ -1,0 +1,221 @@
+export type SocialLink = {
+  label: string;
+  href: string;
+};
+
+export type NowItem = {
+  name: string;
+  description: string;
+  status?: string;
+  href?: string;
+  featured?: boolean;
+};
+
+export type Project = {
+  name: string;
+  description: string;
+  year: string;
+  technologies?: string[];
+  href?: string;
+  hrefLabel?: string;
+  thumbnail?: string;
+  thumbnailAlt?: string;
+  note?: string;
+  featured?: boolean;
+};
+
+export type SiteContent = {
+  name: string;
+  shortName: string;
+  title: string;
+  description: string;
+  email: string;
+  location: string;
+  showPhoto: boolean;
+  photoSrc: string;
+  photoAlt: string;
+  photoAnnotation: string;
+  nav: { label: string; href: string }[];
+  hero: {
+    greeting: string;
+    intro: string;
+    annotation: string;
+    circledWord: string;
+  };
+  about: {
+    paragraphs: string[];
+    marginNote: string;
+  };
+  curiosities?: string[];
+  quote?: {
+    text: string;
+    attribution?: string;
+  };
+  now: {
+    heading: string;
+    items: NowItem[];
+  };
+  work: {
+    heading: string;
+    intro: string;
+    featuredIntro: string;
+    projects: Project[];
+  };
+  contact: {
+    heading: string;
+    blurb: string;
+    signOff: string;
+  };
+  socials: SocialLink[];
+};
+
+/**
+ * Central place to update personal info, projects, and links.
+ *
+ * Photo: set showPhoto to true and place an image at public/photo.png
+ * Project screenshots: add files under public/projects/ and set thumbnail paths
+ */
+export const site: SiteContent = {
+  name: "Justin D. Brown",
+  shortName: "Justin",
+  title: "Justin Brown, Personal Portfolio",
+  description:
+    "Jamaican problem solver. McCall MacBain Scholar at McGill, building products with software and AI.",
+  email: "justin670brown@gmail.com",
+  location: "Montreal, Canada",
+
+  showPhoto: true,
+  photoSrc: "/portrait-v3.png",
+  photoAlt: "Portrait of Justin Brown",
+  photoAnnotation: "that's me",
+
+  nav: [
+    { label: "About", href: "#about" },
+    { label: "Now", href: "#now" },
+    { label: "Work", href: "#work" },
+    { label: "Contact", href: "#contact" },
+  ],
+
+  hero: {
+    greeting: "Hey, I'm Justin.",
+    intro:
+      "Jamaican problem solver. I enjoy turning ideas into products people can actually use.",
+    annotation: "always seeking to learn",
+    circledWord: "products",
+  },
+
+  about: {
+    paragraphs: [
+      "I'm a McCall MacBain Scholar pursuing a Master of Management in Analytics at McGill, with a BSc in Computer Science from the University of Technology, Jamaica. I care about software, AI, and building things that help people.",
+      "Outside of tech I'm into chess, music production, teaching, the gym, graphic design and tennis",
+    ],
+    marginNote: "chess, beats ",
+  },
+
+  curiosities: [
+    "speech recognition for underserved languages",
+    "how early-stage startups actually get built",
+    "venture capital & founder support",
+  ],
+
+  // quote: {
+  //   text: "There's always room to enjoy the process.",
+  // },
+
+  now: {
+    heading: "What I'm up to lately.",
+    items: [
+      {
+        name: "Patois transcription",
+        description:
+          "Building a real-time speech model for Jamaican Patois, a language most existing tools still ignore. Personal project, still early.",
+        status: "building",
+        featured: true,
+      },
+      {
+        name: "MMA @ McGill",
+        description:
+          "Exploring the intersection of data, AI, and business.",
+      },
+      {
+        name: "Data Engineer @ L'Oréal",
+        description:
+          "Building an Observed State Markov Chain Model and its pipelines for near real time budget optimization on marketing.",
+      },
+      {
+        name: "PosterBoy",
+        description:
+          "What started as a graphic design hobby turned into a small business selling my designs internationally.",
+        href: "https://poster-boy.co",
+      },
+    ],
+  },
+
+  work: {
+    heading: "Things I've worked on.",
+    intro: "A few things that shaped how I think about building.",
+    featuredIntro: "Ones I'm especially proud of.",
+    projects: [
+      {
+        name: "RankedOut",
+        description:
+          "Co-founded a startup out of Kingston, learning the messy middle of turning an idea into something real.",
+        year: "2024–25",
+        note: "co-founder",
+        featured: true,
+        href: "https://rankedout.com",
+      },
+      {
+        name: "Campus digital wallet",
+        description:
+          "Digital wallet for university students at Sagicor Innovation Lab, used by over 15,000 students on campus.",
+        year: "2023–25",
+        technologies: ["Angular", "Node.js", "MongoDB", "Ionic"],
+        featured: true,
+        // thumbnail: "/projects/wallet.jpg",
+      },
+      {
+        name: "License plate recognition",
+        description:
+          "Supervised ML system to identify uninsured vehicles through street cameras, built to help Jamaican police improve road safety.",
+        year: "2023–25",
+        technologies: ["Python", "Flask", "MySQL", "ML"],
+        featured: true,
+      },
+      {
+        name: "McGill Simulator",
+        description:
+          "A playful 3D campus world where you can explore McGill, have snowball fights, ride bikes, ski, sled, and fly around, built with a friend while waiting for Montréal snow that never quite arrived.",
+        year: "2025",
+        href: "https://mcgillsimulator.com",
+      },
+      {
+        name: "Geospatial APIs",
+        description:
+          "At Y Smart Data IO, contributed to API infrastructure for spatial mappings and zip-code data across Jamaica.",
+        year: "2024–26",
+        technologies: ["APIs", "Geospatial"],
+      },
+      {
+        name: "Mail Tracking System",
+        description:
+          "Internal ASP.NET Core + SQL Server system for the National Land Agency, modernizing mail tracking across eight parishes.",
+        year: "2024",
+        technologies: ["ASP.NET Core", "SQL Server"],
+      },
+    ],
+  },
+
+  contact: {
+    heading: "Let's talk.",
+    blurb:
+      "Happy to connect with founders, builders, and people working in AI or venture capital. Say hello anytime.",
+    signOff: "talk soon,",
+  },
+
+  socials: [
+    { label: "Email", href: "mailto:justin670brown@gmail.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/justiinb/" },
+    { label: "GitHub", href: "https://github.com/JayDbb" },
+  ],
+};
