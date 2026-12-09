@@ -1,6 +1,6 @@
-# Justin Brown — Portfolio
+# Justin Brown, Portfolio
 
-A personal portfolio site with a notebook / editorial feel. Built with Next.js, TypeScript, and Tailwind CSS.
+Personal portfolio with a notebook / editorial feel. Built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Getting started
 
@@ -19,25 +19,19 @@ All copy, projects, links, and toggles live in one file:
 src/content/site.ts
 ```
 
-Update your name, bio, “now” items, projects, social links, and email there.
+**Hero photo:** set `showPhoto: true` and place an image at `public/portrait-v3.png` (or update `photoSrc`).
 
-**Hero photo:** set `showPhoto: true` and add `public/photo.jpg`.
-
-**Project images:** drop files in `public/projects/`, then set each project’s `thumbnail` (and optional `layout`: `"image-left"` | `"image-right"` | `"text"`).
-
-**Optional fields:** `curiosities`, `quote`, per-project `note` / `featured` / `thumbnail`.
-Accent colour is muted olive (`#526345`) — used sparingly on links and annotations.
+**Project images:** add files under `public/projects/`, then set each project’s `thumbnail`.
 
 ## Scripts
 
-| Command        | Description              |
-| -------------- | ------------------------ |
-| `npm run dev`  | Start the dev server     |
-| `npm run build`| Production build         |
-| `npm run start`| Serve the production build |
-| `npm run lint` | Run ESLint               |
+| Command         | Description                |
+| --------------- | -------------------------- |
+| `npm run dev`   | Start the dev server       |
+| `npm run build` | Production build           |
+| `npm run start` | Serve the production build |
+| `npm run lint`  | Run ESLint                 |
 
 ## Deploy
 
-Works with any Node host that supports Next.js (Vercel, Netlify, etc.).
-# JayDbb.github.io
+Works with any Node host that supports Next.js (Vercel, Netlify, etc.). For GitHub Pages, the app needs a static export build; Pages cannot run Next.js server mode.
