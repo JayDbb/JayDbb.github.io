@@ -5,7 +5,7 @@ export function Navigation() {
   return (
     <Container as="header" className="relative z-20 pt-5 sm:pt-7">
       <nav
-        className="flex items-baseline justify-between gap-4"
+        className="animate-fade-up flex items-baseline justify-between gap-4"
         aria-label="Primary"
       >
         <a

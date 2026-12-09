@@ -107,31 +107,37 @@ body {
   }
 }
 
-@keyframes fade-up {
+@keyframes fade-up-blur {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    filter: blur(10px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
   }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.7s ease both;
+  animation: fade-up-blur 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .fade-in-section {
   opacity: 0;
-  transform: translateY(14px);
+  filter: blur(8px);
+  transform: translateY(18px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
 }
 
 .fade-in-section.is-visible {
   opacity: 1;
+  filter: blur(0);
   transform: translateY(0);
 }
 
@@ -144,11 +150,14 @@ body {
 
   .fade-in-section {
     opacity: 1;
+    filter: none;
     transform: none;
     transition: none;
+    will-change: auto;
   }
 
   .animate-fade-up {
     animation: none;
+    filter: none;
   }
 }
