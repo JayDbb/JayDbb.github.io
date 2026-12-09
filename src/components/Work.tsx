@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site, type Project } from "@/content/site";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
+import { PrintCard } from "@/components/PrintCard";
 import { PencilUnderline } from "@/components/doodles/PencilUnderline";
 
 function FeaturedProject({ project }: { project: Project }) {
@@ -108,6 +109,30 @@ function CompactEntry({ project }: { project: Project }) {
 export function Work() {
   const featured = site.work.projects.filter((p) => p.featured);
   const rest = site.work.projects.filter((p) => !p.featured);
+  const prints = site.work.prints ?? [];
+
+  const layouts = [
+    {
+      tilt: "rotate-[-3deg]",
+      width: "w-[10.5rem] sm:w-[11.5rem]",
+      align: "self-start",
+    },
+    {
+      tilt: "rotate-[2.5deg]",
+      width: "w-[11rem] sm:w-[12rem]",
+      align: "self-end",
+    },
+    {
+      tilt: "rotate-[-4deg]",
+      width: "w-[8.5rem] sm:w-[9.25rem]",
+      align: "self-start ml-2",
+    },
+    {
+      tilt: "rotate-[5deg]",
+      width: "w-[8.5rem] sm:w-[9.25rem]",
+      align: "self-end mr-1",
+    },
+  ];
 
   return (
     <Container
@@ -117,59 +142,99 @@ export function Work() {
       aria-labelledby="work-heading"
     >
       <FadeIn>
-        <div>
-          <h2
-            id="work-heading"
-            className="font-serif text-[1.85rem] tracking-tight text-ink sm:text-3xl md:text-[2.15rem]"
-          >
-            {site.work.heading}
-          </h2>
-          <p className="mt-3 max-w-[48ch] font-sans text-base leading-relaxed text-ink-soft">
-            {site.work.intro}
-          </p>
+        <div
+          className={
+            prints.length
+              ? "grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(13rem,0.4fr)] md:items-start md:gap-12"
+              : undefined
+          }
+        >
+          <div className="min-w-0">
+            <h2
+              id="work-heading"
+              className="font-serif text-[1.85rem] tracking-tight text-ink sm:text-3xl md:text-[2.15rem]"
+            >
+              {site.work.heading}
+            </h2>
+            <p className="mt-3 max-w-[48ch] font-sans text-base leading-relaxed text-ink-soft">
+              {site.work.intro}
+            </p>
 
-          {featured.length ? (
-            <div className="mt-2 max-w-3xl">
-              <p className="mb-1 font-hand text-lg text-accent rotate-[-2deg] sm:text-xl">
-                {site.work.featuredIntro}
-                <PencilUnderline
-                  variant="single"
-                  className=" h-2.5 w-36 mb-4 text-accent"
-                />
-              </p>
-              <div className="divide-y divide-line border-b border-line">
-                {featured.map((project) => (
-                  <FeaturedProject key={project.name} project={project} />
-                ))}
+            {featured.length ? (
+              <div className="mt-6 max-w-3xl">
+                <p className="mb-1 font-hand text-lg text-graphite rotate-[-2deg] sm:text-xl">
+                  {site.work.featuredIntro}
+                  <PencilUnderline
+                    variant="single"
+                    className="mb-4 h-2.5 w-36 text-pencil"
+                  />
+                </p>
+                <div className="divide-y divide-line border-b border-line">
+                  {featured.map((project) => (
+                    <FeaturedProject key={project.name} project={project} />
+                  ))}
+                </div>
               </div>
-            </div>
-          ) : null}
+            ) : null}
 
-          {rest.length ? (
-            <div className="mt-9 max-w-3xl">
-              <p className="mb-3 font-hand text-base text-graphite">
-                and a few more…
-              </p>
-              <ul>
-                {rest.map((project) => (
-                  <CompactEntry key={project.name} project={project} />
-                ))}
-              </ul>
-            </div>
-          ) : null}
+            {rest.length ? (
+              <div className="mt-9 max-w-3xl">
+                <p className="mb-3 font-hand text-base text-graphite">
+                  and a few more…
+                </p>
+                <ul>
+                  {rest.map((project) => (
+                    <CompactEntry key={project.name} project={project} />
+                  ))}
+                </ul>
+              </div>
+            ) : null}
 
-          {site.quote ? (
-            <blockquote className="mt-10 max-w-md border-t border-line pt-6">
-              <p className="font-serif text-xl italic leading-snug text-ink-soft sm:text-2xl">
-                “{site.quote.text}”
-              </p>
-              <p
-                className="mt-2 font-hand text-lg text-graphite rotate-[-2deg]"
-                aria-hidden="true"
-              >
-                a note to self
-              </p>
-            </blockquote>
+            {site.quote ? (
+              <blockquote className="mt-10 max-w-md border-t border-line pt-6">
+                <p className="font-serif text-xl italic leading-snug text-ink-soft sm:text-2xl">
+                  “{site.quote.text}”
+                </p>
+                <p
+                  className="mt-2 font-hand text-lg text-graphite rotate-[-2deg]"
+                  aria-hidden="true"
+                >
+                  a note to self
+                </p>
+              </blockquote>
+            ) : null}
+          </div>
+
+          {prints.length ? (
+            <aside
+              className="mx-auto flex w-full max-w-[15.5rem] flex-col gap-3 md:sticky md:top-10 md:mx-0 md:mt-1 md:max-w-[14.5rem]"
+              aria-label="Project snapshots"
+            >
+              {site.work.marginNote ? (
+                <p
+                  className="mb-1 self-center text-center font-hand text-[1.15rem] leading-tight text-accent rotate-[-3deg] sm:text-xl"
+                  aria-hidden="true"
+                >
+                  {site.work.marginNote}
+                  <PencilUnderline
+                    variant="wobbly"
+                    className="mx-auto mt-0.5 h-3 w-[11rem] text-accent sm:w-[12.5rem]"
+                  />
+                </p>
+              ) : null}
+              {prints.map((print, index) => {
+                const layout = layouts[index] ?? layouts[0];
+                return (
+                  <div key={print.src} className={layout.align}>
+                    <PrintCard
+                      print={print}
+                      tilt={layout.tilt}
+                      widthClass={layout.width}
+                    />
+                  </div>
+                );
+              })}
+            </aside>
           ) : null}
         </div>
       </FadeIn>

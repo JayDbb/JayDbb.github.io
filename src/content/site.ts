@@ -73,6 +73,8 @@ export type SiteContent = {
     heading: string;
     intro: string;
     featuredIntro: string;
+    marginNote?: string;
+    prints?: NowPrint[];
     projects: Project[];
   };
   contact: {
@@ -195,6 +197,41 @@ export const site: SiteContent = {
     heading: "Things I've worked on.",
     intro: "A few things that shaped how I think about building.",
     featuredIntro: "Ones I'm especially proud of.",
+    marginNote: "the result of these hands",
+    prints: [
+      {
+        src: "/rankedout_landing.png",
+        alt: "RankedOut landing page",
+        caption: "RankedOut",
+        href: "https://rankedout.com",
+        aspect: "16/9",
+        fit: "cover",
+      },
+      {
+        src: "/mcgill_sim.png",
+        alt: "McGill Simulator campus scene",
+        caption: "McGill Sim",
+        href: "https://mcgillsimulator.com",
+        aspect: "16/10",
+        fit: "cover",
+      },
+      {
+        src: "/drive-image-4.jpeg",
+        alt: "LEGO Batman poster by PosterBoy",
+        caption: "PosterBoy",
+        href: "https://poster-boy.co",
+        aspect: "1788/2083",
+        fit: "cover",
+      },
+      {
+        src: "/varse_landing.png",
+        alt: "Varse landing page with phone mockup",
+        caption: "Varse",
+        aspect: "2774/1968",
+        fit: "cover",
+        href: "https://varse.app",
+      },
+    ],
     projects: [
       {
         name: "RankedOut",
@@ -212,7 +249,6 @@ export const site: SiteContent = {
         year: "2023–25",
         technologies: ["Angular", "Node.js", "MongoDB", "Ionic"],
         featured: true,
-        // thumbnail: "/projects/wallet.jpg",
       },
       {
         name: "License plate recognition",
@@ -226,8 +262,16 @@ export const site: SiteContent = {
         name: "McGill Simulator",
         description:
           "A playful 3D campus world where you can explore McGill, have snowball fights, ride bikes, ski, sled, and fly around, built with a friend while waiting for Montréal snow that never quite arrived.",
-        year: "2025",
+        year: "2026",
         href: "https://mcgillsimulator.com",
+      },
+      {
+        name: "Varse",
+        description:
+          "A Shazam-style app for movies and TV, built a one-click recognition flow that vectorizes short clips and uses fuzzy search to name titles from just 5–10 seconds of footage.",
+        year: "2026",
+        technologies: ["Vector search", "Fuzzy matching"],
+        href: "https://varse.app",
       },
       {
         name: "Geospatial APIs",
@@ -235,13 +279,6 @@ export const site: SiteContent = {
           "At Y Smart Data IO, contributed to API infrastructure for spatial mappings and zip-code data across Jamaica, allowing access to location-based services to +90,000 citizens.",
         year: "2024–26",
         technologies: ["APIs", "Geospatial"],
-      },
-      {
-        name: "Mail Tracking System",
-        description:
-          "Internal ASP.NET Core + SQL Server system for the National Land Agency, modernizing mail tracking across eight parishes.",
-        year: "2024",
-        technologies: ["ASP.NET Core", "SQL Server"],
       },
     ],
   },

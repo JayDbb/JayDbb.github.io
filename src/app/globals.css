@@ -53,6 +53,24 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
+  cursor:
+    url("/cursor.svg") 4 4,
+    url("/cursor.png") 9 9,
+    auto;
+}
+
+a,
+button,
+[role="button"],
+summary,
+label[for],
+input[type="submit"],
+input[type="button"],
+.link-underline {
+  cursor:
+    url("/cursor-pointer.svg") 4 4,
+    url("/cursor-pointer.png") 9 9,
+    pointer;
 }
 
 ::selection {
