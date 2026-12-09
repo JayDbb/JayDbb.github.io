@@ -11,6 +11,19 @@ export type NowItem = {
   featured?: boolean;
 };
 
+export type NowPrint = {
+  src: string;
+  alt: string;
+  caption?: string;
+  href?: string;
+  /** CSS aspect ratio, e.g. "960/1219" */
+  aspect?: string;
+  /** object-fit behaviour inside the frame */
+  fit?: "cover" | "contain";
+  /** Optional background behind transparent logos */
+  background?: string;
+};
+
 export type Project = {
   name: string;
   description: string;
@@ -54,6 +67,7 @@ export type SiteContent = {
   now: {
     heading: string;
     items: NowItem[];
+    prints?: NowPrint[];
   };
   work: {
     heading: string;
@@ -124,6 +138,32 @@ export const site: SiteContent = {
 
   now: {
     heading: "What I'm up to lately.",
+    prints: [
+      {
+        src: "/mcgill-logo.png",
+        alt: "McGill University coat of arms",
+        caption: "McGill",
+        aspect: "4/5",
+        fit: "contain",
+        background: "#ffffff",
+      },
+      {
+        src: "/jamaica-flag.png",
+        alt: "Flag of Jamaica",
+        caption: "home",
+        aspect: "2/1",
+        fit: "cover",
+      },
+      {
+        src: "/posterboy-logo.png",
+        alt: "PosterBoy logo",
+        caption: "PosterBoy",
+        href: "https://poster-boy.co",
+        aspect: "1/1",
+        fit: "contain",
+        background: "#ffffff",
+      },
+    ],
     items: [
       {
         name: "Patois transcription",
@@ -145,7 +185,7 @@ export const site: SiteContent = {
       {
         name: "PosterBoy",
         description:
-          "What started as a graphic design hobby turned into a small business selling my designs internationally.",
+          "What started as a graphic design hobby turned into a small business selling +200 posters both in Jamaica and internationally.",
         href: "https://poster-boy.co",
       },
     ],
@@ -159,7 +199,7 @@ export const site: SiteContent = {
       {
         name: "RankedOut",
         description:
-          "Co-founded a startup out of Kingston, learning the messy middle of turning an idea into something real.",
+          "Co-founded a student network for the universities in Jamaica serving +1,000 students, learning the messy middle of turning an idea into something real.",
         year: "2024–25",
         note: "co-founder",
         featured: true,
@@ -168,7 +208,7 @@ export const site: SiteContent = {
       {
         name: "Campus digital wallet",
         description:
-          "Digital wallet for university students at Sagicor Innovation Lab, used by over 15,000 students on campus.",
+          "Digital wallet for university students at Sagicor Innovation Lab, used by +15,000 students on campus.",
         year: "2023–25",
         technologies: ["Angular", "Node.js", "MongoDB", "Ionic"],
         featured: true,
@@ -192,7 +232,7 @@ export const site: SiteContent = {
       {
         name: "Geospatial APIs",
         description:
-          "At Y Smart Data IO, contributed to API infrastructure for spatial mappings and zip-code data across Jamaica.",
+          "At Y Smart Data IO, contributed to API infrastructure for spatial mappings and zip-code data across Jamaica, allowing access to location-based services to +90,000 citizens.",
         year: "2024–26",
         technologies: ["APIs", "Geospatial"],
       },

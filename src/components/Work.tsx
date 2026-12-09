@@ -129,12 +129,12 @@ export function Work() {
           </p>
 
           {featured.length ? (
-            <div className="mt-7 max-w-3xl">
+            <div className="mt-2 max-w-3xl">
               <p className="mb-1 font-hand text-lg text-accent rotate-[-2deg] sm:text-xl">
                 {site.work.featuredIntro}
                 <PencilUnderline
                   variant="single"
-                  className="mt-0.5 h-2.5 w-36 text-accent"
+                  className=" h-2.5 w-36 mb-4 text-accent"
                 />
               </p>
               <div className="divide-y divide-line border-b border-line">
