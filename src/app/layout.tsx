@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, Instrument_Serif, Inter } from "next/font/google";
+import { HoverRingRandomizer } from "@/components/HoverRingRandomizer";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrument.variable} ${inter.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="relative min-h-full bg-paper font-sans text-ink">
+        <HoverRingRandomizer />
         {children}
       </body>
     </html>

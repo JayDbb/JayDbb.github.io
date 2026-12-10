@@ -73,6 +73,68 @@ input[type="button"],
     pointer;
 }
 
+@property --hover-circle-progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hover-ring {
+  --hover-ring-image: url("/hover-circle.svg");
+  --hover-ring-rotate: -1deg;
+  --hover-ring-sx: 1;
+  --hover-ring-sy: 1;
+  --hover-ring-inset-y: -28%;
+  --hover-ring-inset-x: -22%;
+  --hover-ring-start: -100deg;
+  position: relative;
+}
+
+.hover-ring::after {
+  content: "";
+  position: absolute;
+  /* ~√2 scale so a rectangular block fits inside the oval, not across its edges */
+  inset: var(--hover-ring-inset-y) var(--hover-ring-inset-x);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: var(--hover-ring-image) center / 100% 100% no-repeat;
+  transform: rotate(var(--hover-ring-rotate)) scale(var(--hover-ring-sx), var(--hover-ring-sy));
+  --hover-circle-progress: 0deg;
+  -webkit-mask-image: conic-gradient(
+    from var(--hover-ring-start),
+    #000 var(--hover-circle-progress),
+    transparent 0
+  );
+  mask-image: conic-gradient(
+    from var(--hover-ring-start),
+    #000 var(--hover-circle-progress),
+    transparent 0
+  );
+}
+
+.hover-ring.is-drawing::after {
+  opacity: 0.95;
+  animation: hover-circle-draw 0.7s ease forwards;
+}
+
+.hover-ring:not(.is-drawing)::after {
+  opacity: 0;
+  --hover-circle-progress: 0deg;
+  animation: none;
+}
+
+@keyframes hover-circle-draw {
+  from {
+    --hover-circle-progress: 0deg;
+    opacity: 0.95;
+  }
+  to {
+    --hover-circle-progress: 360deg;
+    opacity: 0.95;
+  }
+}
+
 ::selection {
   background: rgba(82, 99, 69, 0.22);
   color: var(--ink);
@@ -102,7 +164,9 @@ input[type="button"],
 }
 
 .link-underline:hover,
-.link-underline:focus-visible {
+.link-underline:focus-visible,
+.hover-ring:hover .link-underline,
+.hover-ring:focus-visible .link-underline {
   background-size: 100% 1px;
   color: var(--accent);
 }
@@ -177,5 +241,13 @@ input[type="button"],
   .animate-fade-up {
     animation: none;
     filter: none;
+  }
+
+  .hover-ring.is-drawing::after {
+    animation: none;
+    opacity: 0.95;
+    --hover-circle-progress: 360deg;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

@@ -10,7 +10,7 @@ export function Navigation() {
       >
         <a
           href="#top"
-          className="font-serif text-lg tracking-tight text-ink transition-opacity hover:opacity-70 sm:text-xl"
+          className="hover-ring font-serif text-lg tracking-tight text-ink transition-opacity hover:opacity-70 sm:text-xl"
         >
           {site.name}
         </a>
@@ -19,7 +19,7 @@ export function Navigation() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="link-underline font-sans text-[0.8rem] tracking-wide text-ink-soft sm:text-sm"
+                className="hover-ring link-underline font-sans text-[0.8rem] tracking-wide text-ink-soft sm:text-sm"
               >
                 {item.label}
               </a>

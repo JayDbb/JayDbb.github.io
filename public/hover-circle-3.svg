@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" fill="none" preserveAspectRatio="none">
+  <path
+    d="M1 42 C0 15 44 0 98 2 C150 4 199 10 199 38 C199 70 156 80 102 78 C46 76 3 68 1 42"
+    stroke="#5c564f"
+    stroke-width="1.05"
+    stroke-linecap="round"
+    opacity="0.78"
+  />
+  <path
+    d="M7 41 C7 20 48 5 99 7 C148 9 191 15 192 38 C193 64 152 74 101 72 C52 70 8 62 7 41"
+    stroke="#5c564f"
+    stroke-width="0.55"
+    stroke-linecap="round"
+    opacity="0.36"
+  />
+</svg>

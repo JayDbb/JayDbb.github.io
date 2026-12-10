@@ -77,34 +77,42 @@ export function Now() {
             <ul
               className={`divide-y divide-line ${featured ? "mt-1 border-b border-line" : "mt-6 border-y border-line"}`}
             >
-              {rest.map((item) => (
-                <li key={item.name} className="py-3.5 sm:py-4">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              {rest.map((item) => {
+                const body = (
+                  <>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                      <h3 className="font-serif text-lg text-ink sm:text-xl">
+                        {item.name}
+                      </h3>
+                      {item.status ? (
+                        <span className="font-hand text-sm text-graphite">
+                          {item.status}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-1 max-w-[58ch] font-sans text-sm leading-relaxed text-ink-soft">
+                      {item.description}
+                    </p>
+                  </>
+                );
+
+                return (
+                  <li key={item.name} className="py-3.5 sm:py-4">
                     {item.href ? (
                       <a
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline font-serif text-lg text-ink sm:text-xl"
+                        className="hover-ring block w-fit max-w-full"
                       >
-                        {item.name}
+                        {body}
                       </a>
                     ) : (
-                      <h3 className="font-serif text-lg text-ink sm:text-xl">
-                        {item.name}
-                      </h3>
+                      body
                     )}
-                    {item.status ? (
-                      <span className="font-hand text-sm text-graphite">
-                        {item.status}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="mt-1 max-w-[58ch] font-sans text-sm leading-relaxed text-ink-soft">
-                    {item.description}
-                  </p>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

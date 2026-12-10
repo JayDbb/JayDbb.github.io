@@ -37,7 +37,7 @@ export function Contact() {
                       ? undefined
                       : "noopener noreferrer"
                   }
-                  className="group relative font-sans text-sm tracking-wide text-ink sm:text-base"
+                  className="hover-ring group relative font-sans text-sm tracking-wide text-ink sm:text-base"
                 >
                   <span className="link-underline">{social.label}</span>
                   <PencilUnderline

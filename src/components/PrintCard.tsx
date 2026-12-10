@@ -47,7 +47,7 @@ export function PrintCard({
         href={print.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="block transition-opacity hover:opacity-85"
+        className="hover-ring block transition-opacity hover:opacity-85"
         aria-label={print.alt}
       >
         {card}

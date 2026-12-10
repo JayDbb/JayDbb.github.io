@@ -6,102 +6,122 @@ import { PrintCard } from "@/components/PrintCard";
 import { PencilUnderline } from "@/components/doodles/PencilUnderline";
 
 function FeaturedProject({ project }: { project: Project }) {
-  return (
-    <article className="group relative py-5 first:pt-1 last:pb-1 sm:py-6">
-      <div
-        className={`grid gap-4 ${project.thumbnail ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] md:items-start md:gap-8" : ""}`}
-      >
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="font-serif text-xl text-ink sm:text-[1.4rem]">
-              {project.name}
-            </h3>
-            <time
-              className="font-sans text-sm text-graphite-light"
-              dateTime={project.year.replace(/–.*/, "")}
-            >
-              {project.year}
-            </time>
-            {project.note ? (
-              <span className="font-hand text-base text-accent rotate-[-2deg]">
-                {project.note}
-              </span>
-            ) : null}
-          </div>
-          <p className="mt-2 max-w-[54ch] font-sans text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
-            {project.description}
-          </p>
-          <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-            {project.technologies?.length ? (
-              <p className="font-sans text-xs tracking-wide text-graphite-light">
-                {project.technologies.join(" · ")}
-              </p>
-            ) : null}
-            {project.href ? (
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline font-sans text-xs tracking-wide text-ink-soft"
-              >
-                {project.hrefLabel ?? "Learn more"}
-              </a>
-            ) : null}
+  const content = (
+    <div
+      className={`grid gap-4 ${project.thumbnail ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] md:items-start md:gap-8" : ""}`}
+    >
+      <div>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="font-serif text-xl text-ink sm:text-[1.4rem]">
+            {project.name}
+          </h3>
+          <time
+            className="font-sans text-sm text-graphite-light"
+            dateTime={project.year.replace(/–.*/, "")}
+          >
+            {project.year}
+          </time>
+          {project.note ? (
+            <span className="font-hand text-base text-accent rotate-[-2deg]">
+              {project.note}
+            </span>
+          ) : null}
+        </div>
+        <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
+          {project.description}
+        </p>
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {project.technologies?.length ? (
+            <p className="font-sans text-xs tracking-wide text-graphite-light">
+              {project.technologies.join(" · ")}
+            </p>
+          ) : null}
+          {project.href ? (
+            <span className="link-underline font-sans text-xs tracking-wide text-ink-soft">
+              {project.hrefLabel ?? "Learn more"}
+            </span>
+          ) : null}
+        </div>
+      </div>
+
+      {project.thumbnail ? (
+        <div className="photo-print relative aspect-[4/3] max-w-xs rotate-[1deg] md:max-w-none md:justify-self-end">
+          <div className="relative h-full w-full overflow-hidden">
+            <Image
+              src={project.thumbnail}
+              alt={project.thumbnailAlt ?? project.name}
+              fill
+              sizes="(max-width: 768px) 280px, 320px"
+              className="object-cover"
+            />
           </div>
         </div>
+      ) : null}
+    </div>
+  );
 
-        {project.thumbnail ? (
-          <div className="photo-print relative aspect-[4/3] max-w-xs rotate-[1deg] md:max-w-none md:justify-self-end">
-            <div className="relative h-full w-full overflow-hidden">
-              <Image
-                src={project.thumbnail}
-                alt={project.thumbnailAlt ?? project.name}
-                fill
-                sizes="(max-width: 768px) 280px, 320px"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        ) : null}
-      </div>
+  return (
+    <article className="group relative py-5 first:pt-1 last:pb-1 sm:py-6">
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`hover-ring block w-fit max-w-full ${project.thumbnail ? "" : "max-w-[54ch]"}`}
+        >
+          {content}
+        </a>
+      ) : (
+        content
+      )}
     </article>
   );
 }
 
 function CompactEntry({ project }: { project: Project }) {
-  return (
-    <li className="border-t border-line py-3.5 last:border-b sm:py-4">
-      <div className="grid gap-1 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6">
-        <time
-          className="font-sans text-sm text-graphite-light sm:pt-0.5"
-          dateTime={project.year.replace(/–.*/, "")}
-        >
-          {project.year}
-        </time>
-        <div>
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <h3 className="font-serif text-lg text-ink">{project.name}</h3>
-            {project.href ? (
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline font-sans text-xs text-ink-soft"
-              >
-                {project.hrefLabel ?? "Learn more"}
-              </a>
-            ) : null}
-          </div>
-          <p className="mt-1 max-w-[58ch] font-sans text-sm leading-relaxed text-ink-soft">
-            {project.description}
-          </p>
-          {project.technologies?.length ? (
-            <p className="mt-1.5 font-sans text-xs tracking-wide text-graphite-light">
-              {project.technologies.join(" · ")}
-            </p>
+  const content = (
+    <div className="grid gap-1 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6">
+      <time
+        className="font-sans text-sm text-graphite-light sm:pt-0.5"
+        dateTime={project.year.replace(/–.*/, "")}
+      >
+        {project.year}
+      </time>
+      <div>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+          <h3 className="font-serif text-lg text-ink">{project.name}</h3>
+          {project.href ? (
+            <span className="link-underline font-sans text-xs text-ink-soft">
+              {project.hrefLabel ?? "Learn more"}
+            </span>
           ) : null}
         </div>
+        <p className="mt-1 max-w-[58ch] font-sans text-sm leading-relaxed text-ink-soft">
+          {project.description}
+        </p>
+        {project.technologies?.length ? (
+          <p className="mt-1.5 font-sans text-xs tracking-wide text-graphite-light">
+            {project.technologies.join(" · ")}
+          </p>
+        ) : null}
       </div>
+    </div>
+  );
+
+  return (
+    <li className="border-t border-line py-3.5 last:border-b sm:py-4">
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover-ring block w-fit max-w-full"
+        >
+          {content}
+        </a>
+      ) : (
+        content
+      )}
     </li>
   );
 }

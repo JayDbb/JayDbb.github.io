@@ -182,7 +182,7 @@ export const site: SiteContent = {
       {
         name: "Data Engineer @ L'Oréal",
         description:
-          "Building an Observed State Markov Chain Model and its pipelines for near real time budget optimization on marketing.",
+          "Building an Observed State Markov Chain Model and its pipelines for near real time budget optimization for marketing.",
       },
       {
         name: "PosterBoy",
@@ -234,28 +234,30 @@ export const site: SiteContent = {
     ],
     projects: [
       {
-        name: "RankedOut",
-        description:
-          "Co-founded a student network for the universities in Jamaica serving +1,000 students, learning the messy middle of turning an idea into something real.",
-        year: "2024–25",
-        note: "co-founder",
-        featured: true,
-        href: "https://rankedout.com",
-      },
-      {
-        name: "Campus digital wallet",
-        description:
-          "Digital wallet for university students at Sagicor Innovation Lab, used by +15,000 students on campus.",
-        year: "2023–25",
-        technologies: ["Angular", "Node.js", "MongoDB", "Ionic"],
-        featured: true,
-      },
-      {
         name: "License plate recognition",
         description:
           "Supervised ML system to identify uninsured vehicles through street cameras, built to help Jamaican police improve road safety.",
-        year: "2023–25",
+        year: "2025",
         technologies: ["Python", "Flask", "MySQL", "ML"],
+        featured: true,
+      },
+      {
+        name: "Varse",
+        description:
+          "A Shazam-style app for movies and TV, built a one-click recognition flow that vectorizes short clips and uses fuzzy search to name titles from just 5–10 seconds of footage.",
+        year: "2026",
+        technologies: ["Vector search", "Fuzzy matching"],
+        featured: true,
+        href: "https://varse.app",
+      },
+      {
+        name: "Knock Knock",
+        description:
+          "A small CNN that listens for wooden door knocks in noisy rooms, turns short clips into mel spectrograms and scores whether that sound was actually someone at the door.",
+        year: "2026",
+        technologies: ["PyTorch", "CNN", "Audio ML"],
+        href: "https://github.com/JayDbb/knock-knock",
+        hrefLabel: "View on GitHub",
         featured: true,
       },
       {
@@ -266,13 +268,20 @@ export const site: SiteContent = {
         href: "https://mcgillsimulator.com",
       },
       {
-        name: "Varse",
+        name: "Campus digital wallet",
         description:
-          "A Shazam-style app for movies and TV, built a one-click recognition flow that vectorizes short clips and uses fuzzy search to name titles from just 5–10 seconds of footage.",
-        year: "2026",
-        technologies: ["Vector search", "Fuzzy matching"],
-        href: "https://varse.app",
-      },
+          "Digital wallet for university students at Sagicor Innovation Lab, used by +15,000 students on campus.",
+        year: "2023–25",
+        technologies: ["Angular", "Node.js", "MongoDB", "Ionic"],
+      },    
+      {
+        name: "RankedOut",
+        description:
+          "Co-founded a student network for the universities in Jamaica serving +1,000 students, learning the messy middle of turning an idea into something real.",
+        year: "2024–25",
+        note: "co-founder",
+        href: "https://rankedout.com",
+      }, 
       {
         name: "Geospatial APIs",
         description:
