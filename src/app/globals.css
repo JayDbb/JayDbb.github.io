@@ -115,7 +115,7 @@ input[type="button"],
 
 .hover-ring.is-drawing::after {
   opacity: 0.95;
-  animation: hover-circle-draw 0.7s ease forwards;
+  animation: hover-circle-draw 0.4s ease forwards;
 }
 
 .hover-ring:not(.is-drawing)::after {
